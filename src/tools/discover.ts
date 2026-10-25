@@ -38,7 +38,7 @@ export function toZod(prop: JsonSchema): z.ZodTypeAny {
   } else if (prop.type === "object") {
     // Nested-object params (e.g. quant's `params`) must pass through as objects — coercing them to
     // string made every such tool call fail validation.
-    base = z.record(z.unknown());
+    base = z.record(z.string(), z.unknown());
   } else if (prop.type === "array") {
     base = z.array(z.unknown());
   } else {
